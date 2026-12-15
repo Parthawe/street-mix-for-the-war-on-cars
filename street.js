@@ -77,7 +77,6 @@ function tick(time) {
 
 function syncMotion() {
   motion.dataset.paused = String(paused);
-  motion.setAttribute("aria-label", paused ? "Play street motion" : "Pause street motion");
   motionLabel.textContent = paused ? "Play motion" : "Pause motion";
   if (!paused && onScreen && !document.hidden) {
     if (!frame) frame = requestAnimationFrame(tick);
