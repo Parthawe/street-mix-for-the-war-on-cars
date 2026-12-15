@@ -1,10 +1,10 @@
 # Reclaim the Curb
 
-An independent website concept for [The War on Cars](https://thewaroncars.org/about/). Choose how to use the curb and whether to shorten the crossing, then see whether the layout meets the street brief. Each curb choice explains the trade-off and points to a related episode or transcript.
+An independent website concept for [The War on Cars](https://thewaroncars.org/about/). Try the Saturday Market setup to replace four curbside parking spaces with stalls and seating and shorten the crosswalk. Use Existing street to see the original block without losing your edits. Each curb choice points to a related episode or transcript.
 
 ## Run locally
 
-Run `python3 -m http.server 4178` in this directory and open [the local site](http://localhost:4178/). There is no build step. GitHub Pages serves the static files, and the diagram and its controls run in the browser. With scripting unavailable, visitors can still see a static diagram and open the listening guide.
+Run `python3 -m http.server 4178` in this directory and open [the local site](http://localhost:4178/). Open `?layout=market#street` to start with the market proposal applied. There is no build step. GitHub Pages serves the static files. With scripting unavailable, visitors can still see a static diagram and open the listening guide. Street motion can be paused and starts paused when reduced motion is requested.
 
 ## Design and sources
 

@@ -4,113 +4,130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Reclaim the Curb · A concept for The War on Cars</title>
-  <meta name="description" content="Try three ways to redesign a city block, then hear the stories behind them on The War on Cars.">
+  <meta name="description" content="Turn a parking lane into a place to sit. Compare the two layouts, then hear the stories behind the street on The War on Cars.">
   <meta property="og:title" content="Reclaim the Curb · A concept for The War on Cars">
-  <meta property="og:description" content="Three ways to use the same block. A playable website concept inspired by The War on Cars.">
+  <meta property="og:description" content="One city block, two decisions. Try the Saturday Market and compare it with the existing street.">
   <meta property="og:image" content="https://parthawe.github.io/street-mix-for-the-war-on-cars/share.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#eef2e5">
+  <meta name="theme-color" content="#f8f7f3">
   <link rel="icon" href="favicon.png">
-  <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="street.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top frame">
-    <a class="wordmark" href="#main"><span aria-hidden="true" class="mark"></span> RECLAIM THE CURB</a>
+    <a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> Reclaim the Curb</a>
     <nav aria-label="Main navigation">
       <a href="#street">Street lab</a>
-      <a href="#listen">Listen</a>
-      <a href="#collaborate">Collaborate <span aria-hidden="true">↗</span></a>
+      <a href="#listen">Episodes</a>
+      <a href="#collaborate">About the concept</a>
     </nav>
   </header>
-  <main id="main">
-    <section class="hero frame" aria-labelledby="title">
-      <div class="hero-copy">
-        <h1 id="title">Who gets<br>the <em>curb?</em></h1>
-        <p class="project-credit">An independent concept for The War on Cars</p>
-        <p class="intro">Redesign one city block. Make room for parking, a protected bike lane, or a place to sit, then try a shorter crossing.</p>
-        <div class="actions">
-          <a class="button dark" href="#street">Try the street lab <span class="arrow down" aria-hidden="true"></span></a>
-          <a class="button light" href="#listen">Find an episode <span class="arrow down" aria-hidden="true"></span></a>
-        </div>
-      </div>
-      <section id="street" class="lab" aria-labelledby="lab-title">
-        <div class="lab-head">
-          <h2 id="lab-title"><span class="led" aria-hidden="true"></span> Street lab</h2>
-          <span>Illustrative block</span>
-        </div>
-        <div class="brief">
-          <div><strong id="brief-title">Saturday market</strong><p id="brief-text">Make a place to sit and shorten the crosswalk.</p></div>
-          <button id="next-brief" class="brief-button" type="button">Next brief <span class="arrow" aria-hidden="true"></span></button>
-        </div>
-        <img class="map-fallback" src="block.png" width="960" height="560" alt="An illustrated city block with a protected bike lane beside a park and apartment buildings.">
-        <canvas width="960" height="560" id="map" aria-hidden="true"></canvas>
-        <div class="controls" role="group" aria-label="Use of curb space">
-          <button type="button" data-mode="parking" aria-pressed="false">Parking</button>
-          <button type="button" data-mode="bike" aria-pressed="true">Bike lane</button>
-          <button type="button" data-mode="seating" aria-pressed="false">Seating</button>
-        </div>
-        <div class="crossing-tools">
-          <button id="crossing" type="button" aria-pressed="false">Widen the corners</button>
-          <p id="brief-result" role="status"></p>
-        </div>
-        <div class="lab-caption">
-          <strong id="caption-title">Protected bike lane</strong>
-          <div>
-            <p id="caption-text">The curb lane becomes a bikeway with a buffer. Curbside parking moves off this block.</p>
-            <a id="caption-link" href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Explore this idea with Streetfilms ↗</a>
-          </div>
-        </div>
-        <p class="no-script">Enable JavaScript to change the street layout.</p>
-      </section>
+  <main id="main" class="frame">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Who gets the curb?</h1>
+      <p>An independent concept for <a href="https://thewaroncars.org/about/">The War on Cars</a>. Take one city block and try giving a little more of it to people.</p>
     </section>
 
-    <section id="listen" class="listen" aria-labelledby="listen-title">
-      <div class="frame listen-inner">
-        <div class="listen-head">
-          <div>
-            <h2 id="listen-title">Listen from the curb.</h2>
+    <section id="street" class="lab" aria-labelledby="lab-title">
+      <div class="lab-bar">
+        <h2 id="lab-title">Street lab</h2>
+        <span>Illustrative block</span>
+      </div>
+      <div class="workbench">
+        <figure class="drawing" id="map-view">
+          <div class="drawing-bar">
+            <div class="views" role="group" aria-label="Compare street layouts">
+              <button type="button" data-view="existing" aria-pressed="false">Existing street</button>
+              <button type="button" data-view="proposal" aria-pressed="true">Your layout</button>
+            </div>
+            <button type="button" id="motion" class="motion" aria-label="Pause street motion">
+              <span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span>
+            </button>
           </div>
-          <div class="platforms" aria-label="Listen and support">
-            <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts ↗</a>
-            <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube ↗</a>
-            <a href="https://www.patreon.com/thewaroncarspod">Patreon ↗</a>
+          <div class="drawing-sheet">
+            <img class="map-fallback" src="block.png" width="1200" height="680" alt="A drawn neighborhood block with a market, a park and four parked cars along the north curb.">
+            <canvas width="1200" height="680" id="map" aria-hidden="true"></canvas>
+            <div class="map-key curb-marker" aria-hidden="true"><span>1</span></div>
+            <div class="map-key crossing-marker" aria-hidden="true"><span>2</span></div>
           </div>
-        </div>
-        <div class="episodes">
-          <article>
-            <p class="topic">Parking policy</p>
-            <h3>The High Cost of Free Parking</h3>
-            <p>Donald Shoup traces how parking requirements shape the places we live.</p>
-            <a href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">Open episode <span aria-hidden="true">↗</span></a>
-          </article>
-          <article>
-            <p class="topic">Open streets</p>
-            <h3>Streetfilms with Clarence Eckerson</h3>
-            <p>What decades of filming streets reveal about who gets to use them.</p>
-            <a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Read transcript <span aria-hidden="true">↗</span></a>
-          </article>
-          <article>
-            <p class="topic">Public transit</p>
-            <h3>On the Bus with Pat Kiernan and Jamie Stelter</h3>
-            <p>Two New Yorkers on what you see and learn when you take the bus.</p>
-            <a href="https://thewaroncars.org/episode-38-on-the-bus-with-pat-kiernan-and-jamie-stelter-final-web-transcript/">Read transcript <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <a class="archive" href="https://thewaroncars.org/">More from The War on Cars <span aria-hidden="true">↗</span></a>
+          <figcaption>
+            <p id="map-caption">Existing layout with four curbside parking spaces and a full-width crosswalk.</p>
+            <a id="caption-link" href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">Hear Donald Shoup on parking</a>
+          </figcaption>
+          <p class="no-script">Enable JavaScript to compare street layouts.</p>
+        </figure>
+        <section class="brief" aria-labelledby="brief-title">
+          <div class="brief-head">
+            <div><h3 id="brief-title">Saturday Market</h3><p id="brief-text">Make a place to sit and shorten the crosswalk.</p></div>
+            <button id="next-brief" type="button" aria-label="Next brief" title="Next brief"><span class="arrow" aria-hidden="true"></span></button>
+          </div>
+          <div class="editor">
+            <fieldset>
+              <legend><span class="key curb-key">1</span> Curb use</legend>
+              <div class="choice-row">
+                <button type="button" data-mode="parking" aria-pressed="true">Parking</button>
+                <button type="button" data-mode="bike" aria-pressed="false">Bike lane</button>
+                <button type="button" data-mode="seating" aria-pressed="false">Seating</button>
+              </div>
+              <p id="curb-note" class="change-note">Four parking spaces line the north curb.</p>
+            </fieldset>
+            <fieldset>
+              <legend><span class="key crossing-key">2</span> Crosswalk</legend>
+              <button id="crossing" type="button" aria-pressed="false">Widen the corners</button>
+              <p id="crossing-note" class="change-note">The crossing spans the full width of the road.</p>
+            </fieldset>
+          </div>
+          <div class="brief-footer">
+            <button type="button" id="apply-brief" class="primary">Try the market setup</button>
+            <p id="brief-result" role="status" aria-atomic="true"></p>
+            <a class="back-to-map" href="#map-view">See your layout on the map</a>
+          </div>
+        </section>
+
       </div>
     </section>
 
-    <section id="collaborate" class="collab frame" aria-labelledby="collab-title">
+    <section id="listen" class="listen editorial" aria-labelledby="listen-title">
+      <header>
+        <h2 id="listen-title">Listen from the curb.</h2>
+        <p>Three episodes to put the block in context.</p>
+        <nav class="platforms" aria-label="Listen and support">
+          <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
+          <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
+          <a href="https://www.patreon.com/thewaroncarspod">Patreon</a>
+        </nav>
+      </header>
+      <div class="episodes">
+        <article>
+          <p class="topic">Parking policy</p>
+          <h3><a href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">The High Cost of Free Parking</a></h3>
+          <p>Donald Shoup traces how parking requirements shape the places we live.</p>
+        </article>
+        <article>
+          <p class="topic">Open streets</p>
+          <h3><a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Streetfilms with Clarence Eckerson</a></h3>
+          <p>What decades of filming streets reveal about who gets to use them.</p>
+        </article>
+        <article>
+          <p class="topic">Public transit</p>
+          <h3><a href="https://thewaroncars.org/episode-38-on-the-bus-with-pat-kiernan-and-jamie-stelter-final-web-transcript/">On the Bus with Pat Kiernan and Jamie Stelter</a></h3>
+          <p>Two New Yorkers on what you see and learn when you take the bus.</p>
+        </article>
+        <a class="archive" href="https://thewaroncars.org/">More from The War on Cars</a>
+      </div>
+    </section>
+
+    <section id="collaborate" class="collab editorial" aria-labelledby="collab-title">
+      <h2 id="collab-title">About the concept</h2>
       <div>
-        <h2 id="collab-title">Build on this idea.</h2>
-        <p>Would a street lab help listeners find their next episode? I’d love to explore what would be useful for the show and easy for your team to keep current.</p>
+        <p>I built this to see whether a small street-design exercise could give listeners a way into the podcast archive. I’d love to hear what you’d change.</p>
+        <a class="primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0C_DYk0VMUDJmH7yaer64HiQruMhy6FA6ed1_JxOW7BruTzoqHKg6Q9lUdNDCtE4APyf10TVLj?gv=true">Book a 15-minute walkthrough</a>
       </div>
-      <a class="button dark" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0C_DYk0VMUDJmH7yaer64HiQruMhy6FA6ed1_JxOW7BruTzoqHKg6Q9lUdNDCtE4APyf10TVLj?gv=true">Book a 15-minute walkthrough <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="frame footer"><span>Independent website concept by Parth Pawar</span><a href="https://thewaroncars.org/about/">About the podcast ↗</a></footer>
+  <footer class="frame footer"><span>Independent website concept by Parth Pawar</span><a href="https://thewaroncars.org/about/">About the podcast</a></footer>
 </body>
 </html>
