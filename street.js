@@ -4,6 +4,10 @@ const buttons = Array.from(document.querySelectorAll("[data-mode]"));
 const captionTitle = document.querySelector("#caption-title");
 const captionText = document.querySelector("#caption-text");
 const captionLink = document.querySelector("#caption-link");
+const crossing = document.querySelector("#crossing");
+const briefTitle = document.querySelector("#brief-title");
+const briefText = document.querySelector("#brief-text");
+const briefResult = document.querySelector("#brief-result");
 
 const designs = {
   parking: {
@@ -28,6 +32,15 @@ const designs = {
     href: "https://thewaroncars.org/episode-158-cities-for-children-with-tim-gill-final-web-transcript/",
   },
 };
+
+const briefs = [
+  { title: "Saturday market", text: "Make a place to sit and shorten the crosswalk.", mode: "seating", wide: true },
+  { title: "School morning", text: "Give bikes a protected lane and shorten the crosswalk.", mode: "bike", wide: true },
+  { title: "Evening errands", text: "Keep curbside parking and leave the crossing as it was.", mode: "parking", wide: false },
+];
+let briefIndex = 0;
+let mode = "bike";
+let wide = false;
 
 function rect(x, y, w, h, color) {
   ctx.fillStyle = color;
@@ -132,13 +145,15 @@ function blocks() {
   }
 }
 
-function road() {
+function road(hasExtensions) {
   rect(0, 151, 960, 251, "#394844");
   line(0, 152, 960, 152, "#f4eed5", 4);
   line(0, 401, 960, 401, "#f4eed5", 4);
   for (let x = 165; x < 829; x += 53) line(x, 297, x + 30, 297, "#e7ce83", 4);
   for (const x of [89, 850]) {
-    for (let y = 166; y <= 384; y += 19) rect(x, y, 25, 8, "#eee9d0");
+    const start = hasExtensions ? 204 : 166;
+    const end = hasExtensions ? 346 : 384;
+    for (let y = start; y <= end; y += 19) rect(x, y, 25, 8, "#eee9d0");
   }
   for (const x of [29, 907]) {
     line(x, 16, x, 128, "#e9d698", 2);
@@ -150,6 +165,19 @@ function road() {
   car(776, 325, "#d9c98e");
   car(558, 374, "#a8a794");
   car(236, 373, "#b5a6a4");
+}
+
+function corners() {
+  for (const x of [74, 838]) {
+    rect(x, 151, 55, 44, "#cbcbb5");
+    rect(x, 358, 55, 44, "#cbcbb5");
+    line(x, 195, x + 55, 195, "#ede3b9", 3);
+    line(x, 358, x + 55, 358, "#ede3b9", 3);
+    for (const y of [179, 366]) {
+      rect(x + 14, y, 28, 9, "#ab794e");
+      for (let offset = 17; offset < 40; offset += 5) circle(x + offset, y + 4, 1, "#f1d49b");
+    }
+  }
 }
 
 function curb(mode) {
@@ -185,29 +213,61 @@ function curb(mode) {
   line(132, 227, 828, 227, "#f4eed5", 3);
 }
 
-function draw(mode) {
+function draw() {
   if (!ctx) return;
   blocks();
-  road();
+  road(wide);
   curb(mode);
+  if (wide) corners();
   rect(143, 235, 207, 24, "#203c2e");
   label(designs[mode].label, 150, 252, "#fff3cf");
 }
 
-function select(mode) {
+function showLayout() {
   buttons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
   });
+  crossing.setAttribute("aria-pressed", String(wide));
   captionTitle.textContent = designs[mode].title;
   captionText.textContent = designs[mode].text;
   captionLink.textContent = designs[mode].link + " ↗";
   captionLink.href = designs[mode].href;
-  draw(mode);
+  draw();
+}
+
+function showBrief(announce = false) {
+  const brief = briefs[briefIndex];
+  const curbMatches = brief.mode === mode;
+  const crossingMatches = brief.wide === wide;
+  const complete = curbMatches && crossingMatches;
+  let result = "Change the curb use and the crossing to match.";
+  if (complete) result = "Brief met. Try the next one.";
+  else if (curbMatches) result = brief.wide ? "Curb choice fits. Shorten the crosswalk next." : "Curb choice fits. Restore the original crossing.";
+  else if (crossingMatches) result = "Crossing choice fits. Change the curb use next.";
+  briefTitle.textContent = brief.title;
+  briefText.textContent = brief.text;
+  briefResult.dataset.complete = String(complete);
+  briefResult.textContent = announce ? brief.title + ". " + brief.text + " " + result : result;
 }
 
 if (ctx) {
   const shareMode = new URLSearchParams(location.search).get("curb");
-  select(Object.hasOwn(designs, shareMode) ? shareMode : "bike");
-  buttons.forEach((button) => button.addEventListener("click", () => select(button.dataset.mode)));
+  if (Object.hasOwn(designs, shareMode)) mode = shareMode;
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+    showLayout();
+    showBrief();
+  }));
+  crossing.addEventListener("click", () => {
+    wide = !wide;
+    showLayout();
+    showBrief();
+  });
+  document.querySelector("#next-brief").addEventListener("click", () => {
+    briefIndex = (briefIndex + 1) % briefs.length;
+    showBrief(true);
+  });
+  showLayout();
+  showBrief();
   canvas.closest(".lab").classList.add("is-interactive");
 }

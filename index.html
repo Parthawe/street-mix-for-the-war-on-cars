@@ -9,15 +9,16 @@
   <meta property="og:description" content="Three ways to use the same block. A playable website concept inspired by The War on Cars.">
   <meta property="og:image" content="https://parthawe.github.io/street-mix-for-the-war-on-cars/share.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f7f3e8">
+  <meta name="theme-color" content="#eef2e5">
   <link rel="icon" href="favicon.png">
+  <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="street.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top frame">
-    <a class="wordmark" href="#main"><span aria-hidden="true" class="mark">▥</span> RECLAIM THE CURB</a>
+    <a class="wordmark" href="#main"><span aria-hidden="true" class="mark"></span> RECLAIM THE CURB</a>
     <nav aria-label="Main navigation">
       <a href="#street">Street lab</a>
       <a href="#listen">Listen</a>
@@ -27,18 +28,22 @@
   <main id="main">
     <section class="hero frame" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow">An independent concept for The War on Cars</p>
         <h1 id="title">Who gets<br>the <em>curb?</em></h1>
-        <p class="intro">One city block can hold parking, a protected bike lane, or a place for neighbors to sit. Try all three, then hear the stories behind them.</p>
+        <p class="project-credit">An independent concept for The War on Cars</p>
+        <p class="intro">Redesign one city block. Make room for parking, a protected bike lane, or a place to sit, then try a shorter crossing.</p>
         <div class="actions">
-          <a class="button dark" href="#street">Try the street lab <span aria-hidden="true">↓</span></a>
-          <a class="button light" href="#listen">Find an episode <span aria-hidden="true">↘</span></a>
+          <a class="button dark" href="#street">Try the street lab <span class="arrow down" aria-hidden="true"></span></a>
+          <a class="button light" href="#listen">Find an episode <span class="arrow down" aria-hidden="true"></span></a>
         </div>
       </div>
       <section id="street" class="lab" aria-labelledby="lab-title">
         <div class="lab-head">
           <h2 id="lab-title"><span class="led" aria-hidden="true"></span> Street lab</h2>
           <span>Illustrative block</span>
+        </div>
+        <div class="brief">
+          <div><strong id="brief-title">Saturday market</strong><p id="brief-text">Make a place to sit and shorten the crosswalk.</p></div>
+          <button id="next-brief" class="brief-button" type="button">Next brief <span class="arrow" aria-hidden="true"></span></button>
         </div>
         <img class="map-fallback" src="block.png" width="960" height="560" alt="An illustrated city block with a protected bike lane beside a park and apartment buildings.">
         <canvas width="960" height="560" id="map" aria-hidden="true"></canvas>
@@ -47,7 +52,11 @@
           <button type="button" data-mode="bike" aria-pressed="true">Bike lane</button>
           <button type="button" data-mode="seating" aria-pressed="false">Seating</button>
         </div>
-        <div class="lab-caption" aria-live="polite" aria-atomic="true">
+        <div class="crossing-tools">
+          <button id="crossing" type="button" aria-pressed="false">Widen the corners</button>
+          <p id="brief-result" role="status"></p>
+        </div>
+        <div class="lab-caption">
           <strong id="caption-title">Protected bike lane</strong>
           <div>
             <p id="caption-text">The curb lane becomes a bikeway with a buffer. Curbside parking moves off this block.</p>
@@ -62,7 +71,6 @@
       <div class="frame listen-inner">
         <div class="listen-head">
           <div>
-            <p class="eyebrow">The War on Cars · Episode guide</p>
             <h2 id="listen-title">Listen from the curb.</h2>
           </div>
           <div class="platforms" aria-label="Listen and support">
@@ -97,7 +105,6 @@
 
     <section id="collaborate" class="collab frame" aria-labelledby="collab-title">
       <div>
-        <p class="eyebrow">From Parth Pawar</p>
         <h2 id="collab-title">Build on this idea.</h2>
         <p>Would a street lab help listeners find their next episode? I’d love to explore what would be useful for the show and easy for your team to keep current.</p>
       </div>

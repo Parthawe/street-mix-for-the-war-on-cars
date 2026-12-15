@@ -1,6 +1,6 @@
 # Reclaim the Curb
 
-An independent website concept for [The War on Cars](https://thewaroncars.org/about/). Switch the use of a fictional city block's curb between parking, a protected bike lane, and public seating. Each choice explains the trade-off and points to a related episode or transcript.
+An independent website concept for [The War on Cars](https://thewaroncars.org/about/). Choose how to use the curb and whether to shorten the crossing, then see whether the layout meets the street brief. Each curb choice explains the trade-off and points to a related episode or transcript.
 
 ## Run locally
 
@@ -8,7 +8,7 @@ Run `python3 -m http.server 4178` in this directory and open [the local site](ht
 
 ## Design and sources
 
-The design tests whether an interactive street diagram helps a first-time visitor pick an episode. Each drawing uses the same illustrative footprint and carries no traffic estimates. The artwork is drawn from original Canvas shapes. The listening guide uses editorial selections from the official show.
+The design tests whether an interactive street diagram helps a first-time visitor pick an episode. Each drawing uses the same illustrative footprint and carries no traffic estimates. The artwork is drawn from original Canvas shapes. The listening guide uses editorial selections from the official show. See [the design system](DESIGN.md) for the visual rules and component states.
 
 - [The High Cost of Free Parking with Donald Shoup](https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/)
 - [Streetfilms with Clarence Eckerson](https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/)
