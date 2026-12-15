@@ -6,7 +6,7 @@ An independent website concept for [The War on Cars](https://thewaroncars.org/ab
 
 Run `python3 -m http.server 4178` in this directory and open [the local site](http://localhost:4178/). Open `?layout=market#street` for the market proposal. GitHub Pages serves the committed static files. To rebuild the optional 3D view, run `npm ci` and `npm run build:3d`. Run `blender --background --factory-startup --python tools/build-street.py` to regenerate the model.
 
-The featured episode remains usable during a feed outage. When the public feeds respond, the guide combines Libsyn player IDs with canonical show-notes links from the show’s website. Archive search goes to the official site. The newsletter uses the free Patreon update route from [the hosts’ move announcement](https://thewaroncars.substack.com/p/moving-our-newsletter-other-business). Past issues link to the archive.
+The featured episode remains usable during a feed outage. When the public feeds respond, the guide uses audio enclosures and player IDs from Libsyn and canonical show-notes links from the show’s website. Listen starts playback on the page. The official player remains available as a fallback. Archive search goes to the official site. The newsletter uses the free Patreon update route from [the hosts’ move announcement](https://thewaroncars.substack.com/p/moving-our-newsletter-other-business). Past issues link to the archive.
 
 ## Design and sources
 

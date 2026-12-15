@@ -8,6 +8,7 @@ const featuredTitle = document.querySelector("#featured-title");
 const featuredGuest = document.querySelector("#featured-guest");
 const featuredDate = document.querySelector("#featured-date");
 const featuredLink = document.querySelector("#featured-play");
+const featuredAction = document.querySelector("#featured-action");
 const featuredNotes = document.querySelector("#featured-notes");
 const player = document.querySelector("#featured-player");
 const recent = document.querySelector("#recent-episodes");
@@ -32,8 +33,21 @@ function parseEpisodes(xml) {
     const title = item.querySelector("title")?.textContent.trim();
     if (!/^\d+$/.test(id ?? "") || !Number.isFinite(date.getTime()) || !title) return null;
     const audio = PLAYERS + id + "/height/128/theme/modern/size/standard/";
-    return { title, date, audio, slug: officialSlug(item.querySelector("link")?.textContent) };
+    const stream = streamUrl(item.querySelector("enclosure"));
+    return { title, date, audio, stream, slug: officialSlug(item.querySelector("link")?.textContent) };
   }).filter(Boolean).sort((a, b) => b.date - a.date);
+}
+
+function streamUrl(enclosure) {
+  const media = enclosure?.getAttribute("url");
+  if (!media || !enclosure.getAttribute("type")?.startsWith("audio/")) return "";
+  try {
+    const url = new URL(media);
+    const trusted = ["pdst.fm", "traffic.libsyn.com", "content.libsyn.com"];
+    return url.protocol === "https:" && trusted.includes(url.hostname) ? url.href : "";
+  } catch {
+    return "";
+  }
 }
 
 function makeItem(episode, notes) {
@@ -77,6 +91,7 @@ async function loadLatest() {
       featuredDate.dateTime = latest.date.toISOString().slice(0, 10);
       featuredDate.textContent = dates.format(latest.date);
       featuredLink.href = latest.audio;
+      featuredLink.dataset.audio = latest.stream;
       featuredNotes.href = notes.get(latest.slug) ?? SITE;
       featuredNotes.textContent = notes.has(latest.slug) ? "Show notes" : "Official archive";
     }
@@ -88,17 +103,35 @@ async function loadLatest() {
   }
 }
 
-featuredLink.addEventListener("click", event => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !player.hidden) return;
-  event.preventDefault();
+function showOfficialPlayer() {
   const frame = document.createElement("iframe");
   frame.title = "Audio player for " + playableTitle;
   frame.src = featuredLink.href;
   frame.allow = "autoplay";
-  player.append(frame);
-  player.hidden = false;
-  featuredLink.textContent = "Open player directly";
+  player.replaceChildren(frame);
   frame.focus();
+}
+
+featuredLink.addEventListener("click", event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !player.hidden) return;
+  event.preventDefault();
+  player.hidden = false;
+  featuredAction.textContent = "Open official player";
+  featuredLink.classList.add("player-link");
+  if (!featuredLink.dataset.audio) {
+    showOfficialPlayer();
+    return;
+  }
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.setAttribute("aria-label", "Listen to " + playableTitle);
+  audio.addEventListener("error", showOfficialPlayer, { once: true });
+  audio.src = featuredLink.dataset.audio;
+  player.append(audio);
+  audio.focus();
+  audio.play().catch(() => {
+    // Some browsers require pressing the native play control again.
+  });
 });
 
 loadLatest();
