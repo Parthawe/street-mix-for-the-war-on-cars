@@ -1,0 +1,14 @@
+{
+  "name": "reclaim-the-curb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:3d": "esbuild tools/market-view.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/market-view.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

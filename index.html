@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Reclaim the Curb · A concept for The War on Cars</title>
-  <meta name="description" content="Turn a parking lane into a place to sit. Compare the two layouts, then hear the stories behind the street on The War on Cars.">
-  <meta property="og:title" content="Reclaim the Curb · A concept for The War on Cars">
-  <meta property="og:description" content="One city block, two decisions. Try the Saturday Market and compare it with the existing street.">
+  <title>The War on Cars · Independent website concept</title>
+  <meta name="description" content="Listen to The War on Cars, get updates from The Traffic Report, and try a different way to use the curb.">
+  <meta property="og:title" content="The War on Cars · Independent website concept">
+  <meta property="og:description" content="Find an episode, get newsletter updates, or redesign a city block in the street lab.">
   <meta property="og:image" content="https://parthawe.github.io/street-mix-for-the-war-on-cars/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7f3">
@@ -14,27 +14,87 @@
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="street.js"></script>
+  <script type="module" src="show.js"></script>
+  <script type="module" src="market.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top frame">
-    <a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> Reclaim the Curb</a>
+    <a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> The War on Cars</a>
     <nav aria-label="Main navigation">
-      <a href="#street">Street lab</a>
       <a href="#listen">Episodes</a>
-      <a href="#collaborate">About the concept</a>
+      <a href="#street">Street lab</a>
+      <a href="#show">About</a>
+      <a class="nav-subscribe" href="#newsletter">Newsletter</a>
     </nav>
   </header>
   <main id="main" class="frame">
     <section class="intro" aria-labelledby="title">
-      <h1 id="title">Who gets the curb?</h1>
-      <p>An independent concept for <a href="https://thewaroncars.org/about/">The War on Cars</a>. Take one city block and try giving a little more of it to people.</p>
+      <div>
+        <h1 id="title">The War on Cars</h1>
+        <p>A podcast about what cars have done to our streets, cities and culture, and what we can change.</p>
+      </div>
+      <p class="concept-credit">Independent website concept<br><a href="https://thewaroncars.org/">Visit the official site</a></p>
+    </section>
+
+    <div class="front-page">
+      <section class="hero-episode" aria-labelledby="featured-title">
+        <p class="topic"><span id="featured-label">Featured episode</span> <time id="featured-date" datetime="2026-12-08">Dec 8, 2026</time></p>
+        <h2 id="featured-title">Why Cities Need to “Build or Die,” with Ned Resnikoff</h2>
+        <div class="episode-actions">
+          <a id="featured-play" class="primary" href="https://play.libsyn.com/embed/episode/id/44030697/height/128/theme/modern/size/standard/">Listen to the episode</a>
+          <a id="featured-notes" href="https://thewaroncars.org/2026/12/08/episode-185-why-cities-need-to-build-or-die-with-ned-resnikoff/">Show notes</a>
+        </div>
+        <div id="featured-player" hidden></div>
+        <nav class="platforms" aria-label="Podcast apps">
+          <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
+          <a href="https://open.spotify.com/show/5K2kBVh3GzHTPx7JPGVSdP">Spotify</a>
+          <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
+          <a href="https://waroncars.libsyn.com/rss">RSS</a>
+        </nav>
+      </section>
+      <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+        <p class="topic">Newsletter</p>
+        <h2 id="newsletter-title">The Traffic Report</h2>
+        <p>Stories that don’t fit into an episode, plus news from Sarah and Doug. While the newsletter moves, the hosts recommend following their free Patreon tier for updates.</p>
+        <div class="episode-actions">
+          <a class="primary" href="https://www.patreon.com/cw/thewaroncarspod">Get newsletter updates</a>
+          <a href="https://thewaroncars.substack.com/archive">Read past issues</a>
+        </div>
+      </section>
+    </div>
+
+    <section id="listen" class="listen editorial" aria-labelledby="listen-title">
+      <header>
+        <h2 id="listen-title">Find an episode.</h2>
+        <form class="archive-search" action="https://thewaroncars.org/" method="get" role="search" aria-label="Official episode archive">
+          <label for="archive-query">Search the official archive</label>
+          <div>
+            <input id="archive-query" name="s" type="search" placeholder="Try parking or open streets" required>
+            <button class="primary" type="submit">Search</button>
+          </div>
+        </form>
+        <a href="https://thewaroncars.org/">Browse all episodes</a>
+      </header>
+      <div class="episodes">
+        <h3 class="episode-group">Recent episodes</h3>
+        <ol id="recent-episodes" class="recent">
+          <li><time datetime="2026-11-24">Nov 24, 2026</time><a href="https://thewaroncars.org/2026/11/24/preview-what-does-the-blue-tsunami-mean-for-transportation/">What Does the Blue Tsunami Mean for Transportation?</a></li>
+          <li><time datetime="2026-11-17">Nov 17, 2026</time><a href="https://thewaroncars.org/2026/11/17/episode-184-the-imperfect-city-with-paul-goldberger/">The Imperfect City with Paul Goldberger</a></li>
+        </ol>
+        <h3 class="episode-group">Start with the street</h3>
+        <ul class="starter-episodes">
+          <li><a href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">The High Cost of Free Parking with Donald Shoup</a></li>
+          <li><a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Streetfilms with Clarence Eckerson</a></li>
+          <li><a href="https://thewaroncars.org/episode-38-on-the-bus-with-pat-kiernan-and-jamie-stelter-final-web-transcript/">On the Bus with Pat Kiernan and Jamie Stelter</a></li>
+        </ul>
+      </div>
     </section>
 
     <section id="street" class="lab" aria-labelledby="lab-title">
       <div class="lab-bar">
-        <h2 id="lab-title">Street lab</h2>
-        <span>Illustrative block</span>
+        <h2 id="lab-title">Reclaim the Curb</h2>
+        <span>Street lab · illustrative block</span>
       </div>
       <div class="workbench">
         <figure class="drawing" id="map-view">
@@ -90,40 +150,38 @@
       </div>
     </section>
 
-    <section id="listen" class="listen editorial" aria-labelledby="listen-title">
-      <header>
-        <h2 id="listen-title">Listen from the curb.</h2>
-        <p>Three episodes to put the block in context.</p>
-        <nav class="platforms" aria-label="Listen and support">
-          <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
-          <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
-          <a href="https://www.patreon.com/thewaroncarspod">Patreon</a>
-        </nav>
-      </header>
-      <div class="episodes">
-        <article>
-          <p class="topic">Parking policy</p>
-          <h3><a href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">The High Cost of Free Parking</a></h3>
-          <p>Donald Shoup traces how parking requirements shape the places we live.</p>
-        </article>
-        <article>
-          <p class="topic">Open streets</p>
-          <h3><a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Streetfilms with Clarence Eckerson</a></h3>
-          <p>What decades of filming streets reveal about who gets to use them.</p>
-        </article>
-        <article>
-          <p class="topic">Public transit</p>
-          <h3><a href="https://thewaroncars.org/episode-38-on-the-bus-with-pat-kiernan-and-jamie-stelter-final-web-transcript/">On the Bus with Pat Kiernan and Jamie Stelter</a></h3>
-          <p>Two New Yorkers on what you see and learn when you take the bus.</p>
-        </article>
-        <a class="archive" href="https://thewaroncars.org/">More from The War on Cars</a>
+    <details id="market-model" class="model-study">
+      <summary>See the Saturday Market in 3D</summary>
+      <div class="model-viewport">
+        <p role="status">A 3D comparison of the market seating and shorter crossing.</p>
+        <canvas role="img" aria-label="Three-dimensional street study" hidden></canvas>
+        <div class="model-controls" hidden>
+          <button type="button" data-model-toggle>Show existing street</button>
+          <button type="button" data-rotate="left">Turn left</button>
+          <button type="button" data-rotate="right">Turn right</button>
+        </div>
+        <noscript><p>Enable JavaScript for the 3D view, or compare the drawings in the street lab.</p></noscript>
+      </div>
+    </details>
+
+    <section id="show" class="about-show editorial" aria-labelledby="show-title">
+      <h2 id="show-title">Beyond the podcast.</h2>
+      <div>
+        <p>The War on Cars is hosted by Sarah Goodyear and Doug Gordon. Follow the show, support independent episodes, or find out where to see them in person.</p>
+        <dl class="show-links">
+          <div><dt><a href="https://www.patreon.com/cw/thewaroncarspod/membership">Support the show</a></dt><dd>Membership, bonus episodes and ad-free listening.</dd></div>
+          <div><dt><a href="https://www.lifeaftercars.com/">Book and live events</a></dt><dd>Find <cite>Life After Cars</cite> and event information.</dd></div>
+          <div><dt><a href="https://thewaroncars.store/">Official shop</a></dt><dd>Merchandise and signed books, when available.</dd></div>
+          <div><dt><a href="https://thewaroncars.org/advertise-on-the-war-on-cars/">Advertise</a></dt><dd>Sponsorship and advertising inquiries.</dd></div>
+          <div><dt><a href="https://thewaroncars.org/about/">About the hosts</a></dt><dd>Meet the people behind the show.</dd></div>
+        </dl>
       </div>
     </section>
 
     <section id="collaborate" class="collab editorial" aria-labelledby="collab-title">
-      <h2 id="collab-title">About the concept</h2>
+      <h2 id="collab-title">About this concept.</h2>
       <div>
-        <p>I built this to see whether a small street-design exercise could give listeners a way into the podcast archive. I’d love to hear what you’d change.</p>
+        <p>This is Parth Pawar’s independent website study. The street lab is a fictional block, and the podcast, membership, shop and newsletter links lead to the show’s own services.</p>
         <a class="primary" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0C_DYk0VMUDJmH7yaer64HiQruMhy6FA6ed1_JxOW7BruTzoqHKg6Q9lUdNDCtE4APyf10TVLj?gv=true">Book a 15-minute walkthrough</a>
       </div>
     </section>

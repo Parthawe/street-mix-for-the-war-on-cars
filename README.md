@@ -1,10 +1,12 @@
-# Reclaim the Curb
+# The War on Cars · Website concept
 
-An independent website concept for [The War on Cars](https://thewaroncars.org/about/). Try the Saturday Market setup to replace four curbside parking spaces with stalls and seating and shorten the crosswalk. Use Existing street to see the original block without losing your edits. Each curb choice points to a related episode or transcript.
+An independent website concept for [The War on Cars](https://thewaroncars.org/about/). It combines listening, archive search, The Traffic Report, membership, store, book, events, and advertising links with the Reclaim the Curb street lab. Try the Saturday Market setup to replace four curbside parking spaces with stalls and seating and shorten the crosswalk. Use Existing street to see the original block without losing your edits.
 
 ## Run locally
 
-Run `python3 -m http.server 4178` in this directory and open [the local site](http://localhost:4178/). Open `?layout=market#street` to start with the market proposal applied. There is no build step. GitHub Pages serves the static files. With scripting unavailable, visitors can still see a static diagram and open the listening guide. Street motion can be paused and starts paused when reduced motion is requested.
+Run `python3 -m http.server 4178` in this directory and open [the local site](http://localhost:4178/). Open `?layout=market#street` for the market proposal. GitHub Pages serves the committed static files. To rebuild the optional 3D view, run `npm ci` and `npm run build:3d`. Run `blender --background --factory-startup --python tools/build-street.py` to regenerate the model.
+
+The featured episode remains usable during a feed outage. When the public feeds respond, the guide combines Libsyn player IDs with canonical show-notes links from the show’s website. Archive search goes to the official site. The newsletter uses the free Patreon update route from [the hosts’ move announcement](https://thewaroncars.substack.com/p/moving-our-newsletter-other-business). Past issues link to the archive.
 
 ## Design and sources
 
