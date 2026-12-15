@@ -2,13 +2,18 @@
 
 The frame follows the [portfolio](https://designwhich.works/)'s case-study opening. Give the interactive work the main gutter, use a serif title and a short introduction, and keep controls and captions beside the evidence. The map's own visual language comes from shop signs, brick sidewalks, striped awnings, and curb markings.
 
-The homepage takes its lead-story and secondary-column rhythm from [Pinterest's editorial layout references](https://guide.pinterest.com/design/newspaper-format-in-word-processor/). Give the featured episode and the newsletter distinct actions. [Apple's product-page hierarchy](https://www.apple.com/macbook-air/) informs the short introduction and prominent next steps.
+The review draft pairs one lead episode with an actual Open Street photograph in a dark green frame. Keep the newsletter in its own warm strip immediately below. The photographic scale and short list of actions draw from [Apple’s product-page hierarchy](https://www.apple.com/macbook-air/) and the restrained lead story arrangement in [Pinterest’s editorial layout references](https://guide.pinterest.com/design/newspaper-format-in-word-processor/).
+
+The 34th Avenue photograph is by [CastIronSeasoner, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:34th_Avenue_Open_Streets,_Jackson_Heights,_Queens,_NYC,_June_2026.jpg), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is downscaled and cropped in the page layout.
 
 ## Foundations
 
 | Token | Use |
 | --- | --- |
 | Paper `#f8f7f3` | Page |
+| Pine `#1e2c23` | Lead story surface |
+| Signal yellow `#f6d375` | Lead listening action |
+| Newsprint `#ece6cf` | Newsletter surface |
 | Surface `#fffefa` | Drawing frame and controls |
 | Ink `#232a27` | Text, selected controls and actions |
 | Rule `#cfcec4` | Dividers |

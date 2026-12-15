@@ -5,11 +5,13 @@ const PLAYERS = "https://play.libsyn.com/embed/episode/id/";
 const spotlight = document.querySelector(".hero-episode");
 const featuredLabel = document.querySelector("#featured-label");
 const featuredTitle = document.querySelector("#featured-title");
+const featuredGuest = document.querySelector("#featured-guest");
 const featuredDate = document.querySelector("#featured-date");
 const featuredLink = document.querySelector("#featured-play");
 const featuredNotes = document.querySelector("#featured-notes");
 const player = document.querySelector("#featured-player");
 const recent = document.querySelector("#recent-episodes");
+let playableTitle = featuredTitle.textContent + " " + featuredGuest.textContent;
 const dates = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function officialSlug(url) {
@@ -66,7 +68,11 @@ async function loadLatest() {
     if (previousSlug && featuredNotes.href !== SITE) notes.set(previousSlug, featuredNotes.href);
     if (player.hidden && !spotlight.contains(document.activeElement)) {
       featuredLabel.textContent = "Latest episode";
-      featuredTitle.textContent = latest.title;
+      playableTitle = latest.title;
+      const [headline, guest] = latest.title.split(/, with (.+)$/i);
+      featuredTitle.textContent = headline.replace(/"([^"]+?),?"/g, "“$1”");
+      featuredGuest.textContent = guest ? "With " + guest : "";
+      featuredGuest.hidden = !guest;
       featuredDate.dateTime = latest.date.toISOString().slice(0, 10);
       featuredDate.textContent = dates.format(latest.date);
       featuredLink.href = latest.audio;
@@ -85,7 +91,7 @@ featuredLink.addEventListener("click", event => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !player.hidden) return;
   event.preventDefault();
   const frame = document.createElement("iframe");
-  frame.title = "Audio player for " + featuredTitle.textContent;
+  frame.title = "Audio player for " + playableTitle;
   frame.src = featuredLink.href;
   frame.allow = "autoplay";
   player.append(frame);
