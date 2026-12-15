@@ -69,7 +69,8 @@ async function loadLatest() {
     if (player.hidden && !spotlight.contains(document.activeElement)) {
       featuredLabel.textContent = "Latest episode";
       playableTitle = latest.title;
-      const [headline, guest] = latest.title.split(/, with (.+)$/i);
+      const titledGuest = latest.title.replace(/,(["”])\s+with\s+/i, "$1, with ");
+      const [headline, guest] = titledGuest.split(/, with (.+)$/i);
       featuredTitle.textContent = headline.replace(/"([^"]+?),?"/g, "“$1”");
       featuredGuest.textContent = guest ? "With " + guest : "";
       featuredGuest.hidden = !guest;
