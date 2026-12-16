@@ -133,6 +133,17 @@ function illustration(g) {
     oval(x+heading,y-4.5,2.65,2.6,"#a36f51","#412d25");
   }
 
+  function dog(x, y, ownerX, ownerY, phase) {
+    const step = Math.sin(phase) * 1.4;
+    oval(x + 3, y + 5, 9, 3, "#392d2549");
+    rule(ownerX + 2, ownerY + 4, x - 3, y - 1, "#645039");
+    rule(x - 3, y + 1, x - 4 + step, y + 5, ink);
+    rule(x + 3, y + 1, x + 3 - step, y + 5, ink);
+    rule(x - 5, y, x - 8, y - 3, "#704939");
+    oval(x, y, 5, 3, "#986348", ink);
+    oval(x + 5, y - 2, 2.6, 2.1, "#c39264", ink);
+  }
+
   function bicycle(x,y,color,phase=0) {
     oval(x+3,y+4,17,5,"#332c293f");
     oval(x-10,y,5.5,5.5,paper,ink);
@@ -249,6 +260,14 @@ function illustration(g) {
     g.strokeRect(.5,.5,W-1,H-1);
   }
 
+  function walk(from, to, y, coat, seconds, offset) {
+    const distance = to - from;
+    const step = ((seconds + offset) * 12) % (distance * 2);
+    const heading = step < distance ? 1 : -1;
+    const x = from + (heading === 1 ? step : distance * 2 - step);
+    person(x, y, coat, heading, (seconds + offset) * 7);
+  }
+
   function actors(mode, seconds) {
     car(W+40-(seconds*34+430)%(W+80),354,"#7a8d83",-1);
     car(-40+(seconds*31+390)%(W+80),435,"#b67456");
@@ -257,11 +276,15 @@ function illustration(g) {
       bicycle(171+(seconds*40+638)%808,283,"#3c5c52",seconds*7+1);
     }
     if (mode==="seating") {
-      person(198+(seconds*12+120)%736,287,"#425f62",1,seconds*6);
-      person(954-(seconds*11+87)%702,300,"#b67554",-1,seconds*6+2);
-      person(198+(seconds*8+382)%736,289,"#9a534a",1,seconds*6+1);
+      walk(251, 311, 286, "#425f62", seconds, 0);
+      walk(392, 439, 283, "#b67554", seconds, 3);
+      walk(861, 910, 291, "#9a534a", seconds, 5);
     }
-    person(175+(seconds*11+516)%808,234,"#593e64",1,seconds*6);
+    person(175+(seconds*17+516)%808,234,"#593e64",1,seconds*7);
+    walk(724, 819, 131, "#894d36", seconds, 2);
+    const walkerX = 182 + (seconds * 15 + 289) % 765;
+    dog(walkerX + 13, 505, walkerX, 506, seconds * 8);
+    person(walkerX, 506, "#43676b", 1, seconds * 7);
     person(1030,319+(seconds*11+40)%76,"#5b6953",1,seconds*6+3);
   }
 

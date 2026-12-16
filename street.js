@@ -15,16 +15,16 @@ const designs = {
   },
   seating: {
     detail: "Market stalls and tables replace four parking spaces.",
-    caption: "The north curb holds market stalls and tables. Both travel lanes remain open.",
+    caption: "Market stalls and tables replace four parking spaces. Both travel lanes stay open.",
     link: "Explore public space with Tim Gill",
     href: "https://thewaroncars.org/episode-158-cities-for-children-with-tim-gill-final-web-transcript/",
   },
 };
 
 const briefs = [
-  { title: "Saturday Market", text: "Make a place to sit and shorten the crosswalk.", mode: "seating", wide: true, action: "Try the market setup" },
-  { title: "School Morning", text: "Give bikes a protected lane and shorten the crosswalk.", mode: "bike", wide: true, action: "Try the school setup" },
-  { title: "Evening Errands", text: "Keep curbside parking and the original crosswalk.", mode: "parking", wide: false, action: "Try the errands setup" },
+  { title: "Saturday Market", text: "Make a place to sit and shorten the crosswalk.", mode: "seating", wide: true, action: "Try Saturday Market" },
+  { title: "School Morning", text: "Give bikes a protected lane and shorten the crosswalk.", mode: "bike", wide: true, action: "Try School Morning" },
+  { title: "Evening Errands", text: "Keep curbside parking and the original crosswalk.", mode: "parking", wide: false, action: "Try Evening Errands" },
 ];
 
 const lab = document.querySelector(".lab");

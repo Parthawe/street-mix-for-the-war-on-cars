@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The War on Cars · Independent website concept</title>
-  <meta name="description" content="Listen to The War on Cars, get updates from The Traffic Report, and try a different way to use the curb.">
+  <meta name="description" content="Try the Saturday Market in an illustrated street, listen to The War on Cars, and subscribe to The Traffic Report.">
   <meta property="og:title" content="The War on Cars · Independent website concept">
-  <meta property="og:description" content="Find an episode, get newsletter updates, or redesign a city block in the street lab.">
-  <meta property="og:image" content="https://parthawe.github.io/street-mix-for-the-war-on-cars/share.png">
+  <meta property="og:description" content="Turn curbside parking into a Saturday market in this interactive tribute to The War on Cars.">
+  <meta property="og:image" content="https://parthawe.github.io/street-mix-for-the-war-on-cars/street-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The War on Cars website concept alongside a photograph of 34th Avenue Open Street in Queens.">
+  <meta property="og:image:alt" content="Reclaim the Curb with an illustration of a neighborhood street set up for a Saturday market.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f3e9">
   <link rel="icon" href="favicon.png">
@@ -28,25 +28,91 @@
       <a class="concept-label" href="#collaborate">Independent concept</a>
     </div>
     <nav aria-label="Main navigation">
-      <a href="#listen">Episodes</a>
       <a href="#street">Street lab</a>
-      <a href="#show">About</a>
+      <a class="nav-listen" href="#featured"><span class="play-symbol" aria-hidden="true"></span> Listen</a>
       <a class="nav-subscribe" href="#newsletter">Newsletter</a>
+      <a href="#show">About</a>
     </nav>
   </header>
   <main id="main" class="frame">
-    <div class="front-page">
-      <div class="masthead">
-        <h1>The War<br>on Cars</h1>
-        <p>A podcast about cars and the cities they shape.</p>
-        <a class="masthead-link" href="#featured-title">Go to the featured episode <span aria-hidden="true">↓</span></a>
+    <section id="street" class="street-feature" aria-labelledby="lab-title">
+      <header class="street-intro">
+        <h1 id="lab-title">Reclaim the Curb.</h1>
+        <p>Turn four parking spaces into a Saturday market or a protected bike lane.</p>
+      </header>
+      <div class="lab">
+        <div class="lab-bar">
+          <span class="site-name">Orchard Street <small>Fictional block</small></span>
+          <button type="button" id="apply-brief" class="primary">Try Saturday Market</button>
+        </div>
+        <div class="workbench">
+          <figure class="drawing" id="map-view">
+            <div class="drawing-bar">
+              <div class="views" role="group" aria-label="Compare street layouts">
+                <button type="button" data-view="existing" aria-pressed="false">Existing street</button>
+                <button type="button" data-view="proposal" aria-pressed="true">Your layout</button>
+              </div>
+              <button type="button" id="motion" class="motion">
+                <span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span>
+              </button>
+            </div>
+            <div class="drawing-sheet">
+              <img class="map-fallback" src="block.png" fetchpriority="high" width="1200" height="680" alt="A drawn neighborhood block with a market, a park and four parked cars along the north curb.">
+              <canvas width="1200" height="680" id="map" aria-hidden="true"></canvas>
+              <div class="map-key curb-marker" aria-hidden="true"><span>1</span></div>
+              <div class="map-key crossing-marker" aria-hidden="true"><span>2</span></div>
+            </div>
+            <figcaption>
+              <p id="map-caption" aria-live="polite" aria-atomic="true">Existing layout with four curbside parking spaces and a full-width crosswalk.</p>
+              <a id="caption-link" href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">Hear Donald Shoup on parking</a>
+            </figcaption>
+            <p class="no-script">Enable JavaScript to compare street layouts.</p>
+          </figure>
+          <section class="brief" aria-labelledby="brief-title">
+            <div class="brief-head">
+              <div><h3 id="brief-title">Saturday Market</h3><p id="brief-text">Make a place to sit and shorten the crosswalk.</p></div>
+              <button id="next-brief" type="button" aria-label="Next brief" title="Next brief"><span class="arrow" aria-hidden="true"></span></button>
+            </div>
+            <div class="editor">
+              <fieldset>
+                <legend><span class="key curb-key">1</span> Curb use</legend>
+                <div class="choice-row">
+                  <button type="button" data-mode="parking" aria-pressed="true">Parking</button>
+                  <button type="button" data-mode="bike" aria-pressed="false">Bike lane</button>
+                  <button type="button" data-mode="seating" aria-pressed="false">Seating</button>
+                </div>
+                <p id="curb-note" class="change-note">Four parking spaces line the north curb.</p>
+              </fieldset>
+              <fieldset>
+                <legend><span class="key crossing-key">2</span> Crosswalk</legend>
+                <button id="crossing" type="button" aria-pressed="false">Widen the corners</button>
+                <p id="crossing-note" class="change-note">The crossing spans the full width of the road.</p>
+              </fieldset>
+            </div>
+            <div class="brief-footer">
+              <p id="brief-result"></p>
+              <a class="back-to-map" href="#map-view">Back to the drawing ↑</a>
+            </div>
+          </section>
+        </div>
       </div>
-      <figure class="lead-photo">
-        <img src="assets/jackson-heights.jpg" width="1280" height="960" fetchpriority="high" alt="Planters and a bike lane at the entrance to 34th Avenue Open Street in Jackson Heights, Queens.">
-        <figcaption><span>34th Avenue, Jackson Heights</span><span><a href="https://commons.wikimedia.org/wiki/File:34th_Avenue_Open_Streets,_Jackson_Heights,_Queens,_NYC,_June_2026.jpg">CastIronSeasoner</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped</span></figcaption>
-      </figure>
-    </div>
-    <section class="hero-episode" aria-labelledby="featured-title">
+
+      <details id="market-model" class="model-study">
+        <summary>See the Saturday Market in 3D</summary>
+        <div class="model-viewport">
+          <p role="status">A 3D comparison of the market seating and shorter crossing.</p>
+          <canvas role="img" aria-label="Three-dimensional street study" hidden></canvas>
+          <div class="model-controls" hidden>
+            <button type="button" data-model-toggle>Show existing street</button>
+            <button type="button" data-rotate="left">Turn left</button>
+            <button type="button" data-rotate="right">Turn right</button>
+          </div>
+          <noscript><p>Enable JavaScript for the 3D view, or compare the drawings in the street lab.</p></noscript>
+        </div>
+      </details>
+    </section>
+
+    <section class="hero-episode" id="featured" aria-labelledby="featured-title">
       <div class="episode-info">
         <p class="topic"><span id="featured-label">Featured episode</span> <time id="featured-date" datetime="2026-12-08">Dec 8, 2026</time></p>
         <h2 id="featured-title">Why Cities Need to “Build or Die”</h2>
@@ -54,15 +120,15 @@
       </div>
       <div class="episode-listening">
         <div class="episode-actions">
-            <a id="featured-play" class="primary" data-audio="https://pdst.fm/e/traffic.libsyn.com/secure/waroncars/TWOC_2026_1208_E185_NED_RESNIKOFF_GENERAL.mp3?dest-id=807818" href="https://play.libsyn.com/embed/episode/id/44030697/height/128/theme/modern/size/standard/"><span class="play-symbol" aria-hidden="true"></span><span id="featured-action">Listen to the episode</span></a>
-            <a id="featured-notes" href="https://thewaroncars.org/2026/12/08/episode-185-why-cities-need-to-build-or-die-with-ned-resnikoff/">Show notes</a>
+          <a id="featured-play" class="primary" data-audio="https://pdst.fm/e/traffic.libsyn.com/secure/waroncars/TWOC_2026_1208_E185_NED_RESNIKOFF_GENERAL.mp3?dest-id=807818" href="https://play.libsyn.com/embed/episode/id/44030697/height/128/theme/modern/size/standard/"><span class="play-symbol" aria-hidden="true"></span><span id="featured-action">Listen to the episode</span></a>
+          <a id="featured-notes" href="https://thewaroncars.org/2026/12/08/episode-185-why-cities-need-to-build-or-die-with-ned-resnikoff/">Show notes</a>
         </div>
         <div id="featured-player" hidden></div>
         <nav class="platforms" aria-label="Podcast apps">
-            <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
-            <a href="https://open.spotify.com/show/5K2kBVh3GzHTPx7JPGVSdP">Spotify</a>
-            <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
-            <a href="https://waroncars.libsyn.com/rss">RSS</a>
+          <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
+          <a href="https://open.spotify.com/show/5K2kBVh3GzHTPx7JPGVSdP">Spotify</a>
+          <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
+          <a href="https://waroncars.libsyn.com/rss">RSS</a>
         </nav>
       </div>
     </section>
@@ -104,85 +170,6 @@
       </div>
     </section>
 
-    <div class="street-intro" id="street">
-      <h2 id="lab-title">Reclaim the Curb.</h2>
-      <div>
-        <p>What would you give up for a shorter crossing or a place to sit? Start with four parking spaces and try a different use for the same block.</p>
-        <a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Hear the show’s conversation about 34th Avenue</a>
-      </div>
-    </div>
-    <section class="lab" aria-labelledby="lab-title">
-      <div class="lab-bar">
-        <strong>Street lab</strong>
-        <span>Illustrative block</span>
-      </div>
-      <div class="workbench">
-        <figure class="drawing" id="map-view">
-          <div class="drawing-bar">
-            <div class="views" role="group" aria-label="Compare street layouts">
-              <button type="button" data-view="existing" aria-pressed="false">Existing street</button>
-              <button type="button" data-view="proposal" aria-pressed="true">Your layout</button>
-            </div>
-            <button type="button" id="motion" class="motion">
-              <span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span>
-            </button>
-          </div>
-          <div class="drawing-sheet">
-            <img class="map-fallback" src="block.png" width="1200" height="680" alt="A drawn neighborhood block with a market, a park and four parked cars along the north curb.">
-            <canvas width="1200" height="680" id="map" aria-hidden="true"></canvas>
-            <div class="map-key curb-marker" aria-hidden="true"><span>1</span></div>
-            <div class="map-key crossing-marker" aria-hidden="true"><span>2</span></div>
-          </div>
-          <figcaption>
-            <p id="map-caption">Existing layout with four curbside parking spaces and a full-width crosswalk.</p>
-            <a id="caption-link" href="https://thewaroncars.org/2023/01/17/the-high-cost-of-free-parking-with-donald-shoup/">Hear Donald Shoup on parking</a>
-          </figcaption>
-          <p class="no-script">Enable JavaScript to compare street layouts.</p>
-        </figure>
-        <section class="brief" aria-labelledby="brief-title">
-          <div class="brief-head">
-            <div><h3 id="brief-title">Saturday Market</h3><p id="brief-text">Make a place to sit and shorten the crosswalk.</p></div>
-            <button id="next-brief" type="button" aria-label="Next brief" title="Next brief"><span class="arrow" aria-hidden="true"></span></button>
-          </div>
-          <div class="editor">
-            <fieldset>
-              <legend><span class="key curb-key">1</span> Curb use</legend>
-              <div class="choice-row">
-                <button type="button" data-mode="parking" aria-pressed="true">Parking</button>
-                <button type="button" data-mode="bike" aria-pressed="false">Bike lane</button>
-                <button type="button" data-mode="seating" aria-pressed="false">Seating</button>
-              </div>
-              <p id="curb-note" class="change-note">Four parking spaces line the north curb.</p>
-            </fieldset>
-            <fieldset>
-              <legend><span class="key crossing-key">2</span> Crosswalk</legend>
-              <button id="crossing" type="button" aria-pressed="false">Widen the corners</button>
-              <p id="crossing-note" class="change-note">The crossing spans the full width of the road.</p>
-            </fieldset>
-          </div>
-          <div class="brief-footer">
-            <button type="button" id="apply-brief" class="primary">Try the market setup</button>
-            <p id="brief-result" role="status" aria-atomic="true"></p>
-            <a class="back-to-map" href="#map-view">See your layout on the map</a>
-          </div>
-        </section>
-
-      </div>
-    </section>
-
-    <details id="market-model" class="model-study">
-      <summary>See the Saturday Market in 3D</summary>
-      <div class="model-viewport">
-        <p role="status">A 3D comparison of the market seating and shorter crossing.</p>
-        <canvas role="img" aria-label="Three-dimensional street study" hidden></canvas>
-        <div class="model-controls" hidden>
-          <button type="button" data-model-toggle>Show existing street</button>
-          <button type="button" data-rotate="left">Turn left</button>
-          <button type="button" data-rotate="right">Turn right</button>
-        </div>
-        <noscript><p>Enable JavaScript for the 3D view, or compare the drawings in the street lab.</p></noscript>
-      </div>
-    </details>
 
     <section id="show" class="about-show editorial" aria-labelledby="show-title">
       <h2 id="show-title">Beyond the podcast.</h2>
@@ -195,6 +182,11 @@
           <div><dt><a href="https://thewaroncars.org/advertise-on-the-war-on-cars/">Advertise</a></dt><dd>Sponsorship and advertising inquiries.</dd></div>
           <div><dt><a href="https://thewaroncars.org/about/">About the hosts</a></dt><dd>Meet the people behind the show.</dd></div>
         </dl>
+      <figure class="reference-photo">
+        <img src="assets/jackson-heights.jpg" width="1280" height="960" loading="lazy" alt="Planters and a bike lane at the entrance to 34th Avenue Open Street in Jackson Heights, Queens.">
+        <figcaption><span>34th Avenue, Jackson Heights</span><span><a href="https://commons.wikimedia.org/wiki/File:34th_Avenue_Open_Streets,_Jackson_Heights,_Queens,_NYC,_June_2026.jpg">CastIronSeasoner</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped</span></figcaption>
+        <a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Hear the show’s conversation about 34th Avenue</a>
+      </figure>
       </div>
     </section>
 
