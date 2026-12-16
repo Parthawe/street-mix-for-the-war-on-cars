@@ -1,8 +1,8 @@
 # Reclaim the Curb design system
 
-The frame follows the [portfolio](https://designwhich.works/)'s case-study opening. Give the interactive work the main gutter, use a serif title and a short introduction, and keep controls and captions beside the evidence. The map's own visual language comes from shop signs, brick sidewalks, striped awnings, and curb markings.
+The [DesignWhich Project Design Standard v1.2.0](https://designwhich.works/guidelines/standard.md) and the portfolio’s editorial opening guided the hierarchy. Put the show name beside a real street and surface one episode immediately below. The smaller serif headline and its playback controls share one dark band. The newsletter uses a separate rule and a brick-red action, so its subscription is distinct from listening.
 
-The review draft pairs one lead episode with an actual Open Street photograph in a dark green frame. Keep the newsletter in its own warm strip immediately below. The photographic scale and short list of actions draw from [Apple’s product-page hierarchy](https://www.apple.com/macbook-air/) and the restrained lead story arrangement in [Pinterest’s editorial layout references](https://guide.pinterest.com/design/newspaper-format-in-word-processor/).
+The lead takes its generous scale and focused interaction from [Apple’s MacBook Air page](https://www.apple.com/macbook-air/). [Pinterest’s identity guide](https://guide.pinterest.com/design/visual-identity-example/) describes a [black and orange rules grid](https://www.pinterest.com/pin/114419646775911322/) and [red and black manual spreads](https://www.pinterest.com/pin/471752129721547511/). That informed the single accent and repeated hard rules. The direct pins were inaccessible during review. The map retains its shop signs, brick sidewalks, striped awnings, and curb markings.
 
 The 34th Avenue photograph is by [CastIronSeasoner, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:34th_Avenue_Open_Streets,_Jackson_Heights,_Queens,_NYC,_June_2026.jpg), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is downscaled and cropped in the page layout.
 
@@ -10,19 +10,17 @@ The 34th Avenue photograph is by [CastIronSeasoner, via Wikimedia Commons](https
 
 | Token | Use |
 | --- | --- |
-| Paper `#f8f7f3` | Page |
-| Pine `#1e2c23` | Lead story surface |
-| Signal yellow `#f6d375` | Lead listening action |
-| Newsprint `#ece6cf` | Newsletter surface |
-| Surface `#fffefa` | Drawing frame and controls |
-| Ink `#232a27` | Text, selected controls and actions |
-| Rule `#cfcec4` | Dividers |
+| Paper `#f7f3e9` | Page |
+| Ink `#1a251e` | Text, episode band, selected controls |
+| Signal `#fadd9d` | Primary listening action on ink |
+| Surface `#fffdf6` | Drawing frame and controls |
+| Rule `#cfcec4` | Secondary dividers |
 | Edge `#94968a` | Interactive outlines |
-| Terracotta `#923e2a` | Curb marker and completed brief |
+| Brick `#a73523` | Newsletter action, curb marker and completed brief |
 | Blue `#31575e` | Crossing marker |
-| Focus `#194c71` | Keyboard focus |
+| Focus `#194c71` | Keyboard focus on light backgrounds |
 
-Use Source Serif 4 for headlines and titles, DM Sans for reading and controls, and monospace for map keys and labels that identify the drawing or its subject. The fonts are self-hosted. Keep drawing controls at least 44 pixels tall and allow text to wrap.
+Use DM Sans for the display masthead, section headings and controls, Source Serif 4 for story titles and the show description, and monospace for dates and map labels. The fonts are self-hosted. Keep drawing controls at least 44 pixels tall and allow text to wrap.
 
 ## Components
 
@@ -34,6 +32,6 @@ Use Source Serif 4 for headlines and titles, DM Sans for reading and controls, a
 - **3D study.** Load the Blender model and Three.js only after a visitor opens the study. Give the comparison and camera keyboard-operable controls. Keep the 2D map available if WebGL fails.
 - **Walkthrough.** Give the prospect a direct path to discuss the concept. Keep the independent attribution visible.
 
-On narrow screens the drawing comes before its editor and episode items stack. Only moving people and vehicles redraw as time advances. Pause the animation offscreen or in a hidden tab, keep a visible pause control, and start paused when reduced motion is requested. Without JavaScript, show the static existing street and the listening guide.
+At 760 pixels and below, the masthead, photo, listening controls and newsletter stack in reading order. On narrow screens the drawing comes before its editor and episode items stack. Only moving people and vehicles redraw as time advances. Pause the animation offscreen or in a hidden tab, keep a visible pause control, and start paused when reduced motion is requested. Without JavaScript, show the static existing street and the listening guide.
 
 Design review references · [Impeccable](https://impeccable.style/) · [DesignWhich Project Design Standard](https://designwhich.works/guidelines/standard.md)

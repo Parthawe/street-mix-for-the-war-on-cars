@@ -12,7 +12,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The War on Cars website concept alongside a photograph of 34th Avenue Open Street in Queens.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#f7f3e9">
   <link rel="icon" href="favicon.png">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -23,8 +23,10 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top frame">
-    <h1 class="brand"><a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> The War on Cars</a></h1>
-    <p class="show-deck">A podcast about cars and the cities they shape.</p>
+    <div class="site-label">
+      <a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> The War on Cars</a>
+      <a class="concept-label" href="#collaborate">Independent concept</a>
+    </div>
     <nav aria-label="Main navigation">
       <a href="#listen">Episodes</a>
       <a href="#street">Street lab</a>
@@ -34,34 +36,43 @@
   </header>
   <main id="main" class="frame">
     <div class="front-page">
+      <div class="masthead">
+        <h1>The War<br>on Cars</h1>
+        <p>A podcast about cars and the cities they shape.</p>
+        <a class="masthead-link" href="#featured-title">Go to the featured episode <span aria-hidden="true">↓</span></a>
+      </div>
       <figure class="lead-photo">
         <img src="assets/jackson-heights.jpg" width="1280" height="960" fetchpriority="high" alt="Planters and a bike lane at the entrance to 34th Avenue Open Street in Jackson Heights, Queens.">
         <figcaption><span>34th Avenue, Jackson Heights</span><span><a href="https://commons.wikimedia.org/wiki/File:34th_Avenue_Open_Streets,_Jackson_Heights,_Queens,_NYC,_June_2026.jpg">CastIronSeasoner</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped</span></figcaption>
       </figure>
-      <section class="hero-episode" aria-labelledby="featured-title">
+    </div>
+    <section class="hero-episode" aria-labelledby="featured-title">
+      <div class="episode-info">
         <p class="topic"><span id="featured-label">Featured episode</span> <time id="featured-date" datetime="2026-12-08">Dec 8, 2026</time></p>
         <h2 id="featured-title">Why Cities Need to “Build or Die”</h2>
         <p id="featured-guest" class="featured-guest">With Ned Resnikoff</p>
+      </div>
+      <div class="episode-listening">
         <div class="episode-actions">
-          <a id="featured-play" class="primary" data-audio="https://pdst.fm/e/traffic.libsyn.com/secure/waroncars/TWOC_2026_1208_E185_NED_RESNIKOFF_GENERAL.mp3?dest-id=807818" href="https://play.libsyn.com/embed/episode/id/44030697/height/128/theme/modern/size/standard/"><span class="play-symbol" aria-hidden="true"></span><span id="featured-action">Listen to the episode</span></a>
-          <a id="featured-notes" href="https://thewaroncars.org/2026/12/08/episode-185-why-cities-need-to-build-or-die-with-ned-resnikoff/">Show notes</a>
+            <a id="featured-play" class="primary" data-audio="https://pdst.fm/e/traffic.libsyn.com/secure/waroncars/TWOC_2026_1208_E185_NED_RESNIKOFF_GENERAL.mp3?dest-id=807818" href="https://play.libsyn.com/embed/episode/id/44030697/height/128/theme/modern/size/standard/"><span class="play-symbol" aria-hidden="true"></span><span id="featured-action">Listen to the episode</span></a>
+            <a id="featured-notes" href="https://thewaroncars.org/2026/12/08/episode-185-why-cities-need-to-build-or-die-with-ned-resnikoff/">Show notes</a>
         </div>
         <div id="featured-player" hidden></div>
         <nav class="platforms" aria-label="Podcast apps">
-          <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
-          <a href="https://open.spotify.com/show/5K2kBVh3GzHTPx7JPGVSdP">Spotify</a>
-          <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
-          <a href="https://waroncars.libsyn.com/rss">RSS</a>
+            <a href="https://podcasts.apple.com/us/podcast/the-war-on-cars/id1437755068">Apple Podcasts</a>
+            <a href="https://open.spotify.com/show/5K2kBVh3GzHTPx7JPGVSdP">Spotify</a>
+            <a href="https://www.youtube.com/channel/UC1snsNabJq-Tp5ugRMb1W4w">YouTube</a>
+            <a href="https://waroncars.libsyn.com/rss">RSS</a>
         </nav>
-      </section>
-    </div>
+      </div>
+    </section>
     <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
       <div>
         <h2 id="newsletter-title">The Traffic Report</h2>
-        <p>Stories between episodes, from Sarah and Doug. Get free updates on Patreon while the newsletter moves.</p>
+        <p>Stories between episodes, from Sarah and Doug. Subscribe for free on Patreon.</p>
       </div>
       <div class="episode-actions">
-        <a class="primary" href="https://www.patreon.com/cw/thewaroncarspod">Get newsletter updates</a>
+        <a class="primary" href="https://www.patreon.com/cw/thewaroncarspod">Subscribe to the newsletter <span aria-hidden="true">↗</span></a>
         <a href="https://thewaroncars.substack.com/archive">Read past issues</a>
       </div>
     </section>
@@ -93,14 +104,14 @@
       </div>
     </section>
 
-    <div class="street-intro">
+    <div class="street-intro" id="street">
       <h2 id="lab-title">Reclaim the Curb.</h2>
       <div>
         <p>What would you give up for a shorter crossing or a place to sit? Start with four parking spaces and try a different use for the same block.</p>
         <a href="https://thewaroncars.org/episode-183-streetfilms-with-clarence-eckerson-final-web-transcript/">Hear the show’s conversation about 34th Avenue</a>
       </div>
     </div>
-    <section id="street" class="lab" aria-labelledby="lab-title">
+    <section class="lab" aria-labelledby="lab-title">
       <div class="lab-bar">
         <strong>Street lab</strong>
         <span>Illustrative block</span>
