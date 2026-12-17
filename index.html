@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The War on Cars · Independent website concept</title>
+  <title>Orchard Street · The War on Cars concept</title>
   <meta name="description" content="Try the Saturday Market in an illustrated street, listen to The War on Cars, and subscribe to The Traffic Report.">
   <meta property="og:title" content="The War on Cars · Independent website concept">
   <meta property="og:description" content="Turn curbside parking into a Saturday market in this interactive tribute to The War on Cars.">
@@ -16,6 +16,7 @@
   <link rel="icon" href="favicon.png">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="direction.css">
   <script type="module" src="street.js"></script>
   <script type="module" src="show.js"></script>
   <script type="module" src="market.js"></script>
@@ -37,13 +38,17 @@
   <main id="main" class="frame">
     <section id="street" class="street-feature" aria-labelledby="lab-title">
       <header class="street-intro">
-        <h1 id="lab-title">Reclaim the Curb.</h1>
-        <p>Turn four parking spaces into a Saturday market or a protected bike lane.</p>
+        <div><p class="place">THE WAR ON CARS / STREET LAB</p><h1 id="lab-title">One block. Three ways.</h1></div>
+        <p>Pick a street brief and watch the block change. Switch to the existing street to compare.</p>
       </header>
       <div class="lab">
         <div class="lab-bar">
           <span class="site-name">Orchard Street <small>Fictional block</small></span>
-          <button type="button" id="apply-brief" class="primary">Try Saturday Market</button>
+          <div class="presets" role="group" aria-label="Try a street brief">
+            <button type="button" data-preset="0" aria-pressed="false">Saturday Market</button>
+            <button type="button" data-preset="1" aria-pressed="false">School Morning</button>
+            <button type="button" data-preset="2" aria-pressed="false">Evening Errands</button>
+          </div>
         </div>
         <div class="workbench">
           <figure class="drawing" id="map-view">
@@ -71,7 +76,6 @@
           <section class="brief" aria-labelledby="brief-title">
             <div class="brief-head">
               <div><h3 id="brief-title">Saturday Market</h3><p id="brief-text">Make a place to sit and shorten the crosswalk.</p></div>
-              <button id="next-brief" type="button" aria-label="Next brief" title="Next brief"><span class="arrow" aria-hidden="true"></span></button>
             </div>
             <div class="editor">
               <fieldset>

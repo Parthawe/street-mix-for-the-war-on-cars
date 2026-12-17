@@ -35,3 +35,7 @@ Use DM Sans for the display masthead, section headings and controls, Source Seri
 The header links jump straight to the listening and subscription sections. At narrow widths the featured brief shortcut, comparison buttons and drawing come before the in-depth controls. The caption immediately below the drawing announces changes to its state. Only moving people and vehicles redraw as time advances. Pause the animation offscreen or in a hidden tab, keep a visible pause control, and start paused when reduced motion is requested. Without JavaScript, show the static existing street and the listening guide.
 
 Design review references · [Impeccable](https://impeccable.style/) · [DesignWhich Project Design Standard](https://designwhich.works/guidelines/standard.md)
+
+## Alternate review direction
+
+The illustration spans the full working area. The three briefs sit directly above it, with existing and proposed states next to the pause control. Manual changes are below the canvas and caption. The independent concept retains its official podcast and newsletter paths. The alternate palette uses ink `#161932`, a cool paper background `#e7ebf4`, violet `#5731a0` and a chartreuse brief action `#e6ff75`. The active brief exposes its pressed state, and the selected illustrated changes are recorded in the caption.

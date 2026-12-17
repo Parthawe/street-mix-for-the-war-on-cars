@@ -22,9 +22,9 @@ const designs = {
 };
 
 const briefs = [
-  { title: "Saturday Market", text: "Make a place to sit and shorten the crosswalk.", mode: "seating", wide: true, action: "Try Saturday Market" },
-  { title: "School Morning", text: "Give bikes a protected lane and shorten the crosswalk.", mode: "bike", wide: true, action: "Try School Morning" },
-  { title: "Evening Errands", text: "Keep curbside parking and the original crosswalk.", mode: "parking", wide: false, action: "Try Evening Errands" },
+  { title: "Saturday Market", text: "Make a place to sit and shorten the crosswalk.", mode: "seating", wide: true },
+  { title: "School Morning", text: "Give bikes a protected lane and shorten the crosswalk.", mode: "bike", wide: true },
+  { title: "Evening Errands", text: "Keep curbside parking and the original crosswalk.", mode: "parking", wide: false },
 ];
 
 const lab = document.querySelector(".lab");
@@ -33,8 +33,7 @@ const render = makeStreetDrawing(canvas);
 const modeButtons = Array.from(document.querySelectorAll("[data-mode]"));
 const viewButtons = Array.from(document.querySelectorAll("[data-view]"));
 const crossing = document.querySelector("#crossing");
-const nextBrief = document.querySelector("#next-brief");
-const applyBrief = document.querySelector("#apply-brief");
+const presetButtons = Array.from(document.querySelectorAll("[data-preset]"));
 const motion = document.querySelector("#motion");
 const motionLabel = document.querySelector("#motion-label");
 const briefTitle = document.querySelector("#brief-title");
@@ -54,6 +53,7 @@ let mode = showMarket ? "seating" : Object.hasOwn(designs,preset) ? preset : "pa
 let wide = showMarket;
 let view = "proposal";
 let briefIndex = 0;
+let hasChosenBrief = showMarket;
 let paused = reducedMotion.matches;
 let onScreen = false;
 let frame = 0;
@@ -99,7 +99,9 @@ function update() {
   crossing.setAttribute("aria-pressed", String(wide));
   briefTitle.textContent = brief.title;
   briefText.textContent = brief.text;
-  applyBrief.textContent = brief.action;
+  for (const button of presetButtons) {
+    button.setAttribute("aria-pressed", String(!existing && hasChosenBrief && complete && Number(button.dataset.preset) === briefIndex));
+  }
   curbNote.textContent = designs[mode].detail;
   crossingNote.textContent = wide ? "The sidewalk extends into the road, shortening the crosswalk." : "The crosswalk spans the full width of the road.";
   curbMarker.classList.toggle("is-visible", !existing && mode !== "parking");
@@ -142,14 +144,11 @@ if (render) {
     view = "proposal";
     update();
   });
-  applyBrief.addEventListener("click", () => {
+  for (const button of presetButtons) button.addEventListener("click", () => {
+    briefIndex = Number(button.dataset.preset);
+    hasChosenBrief = true;
     mode = briefs[briefIndex].mode;
     wide = briefs[briefIndex].wide;
-    view = "proposal";
-    update();
-  });
-  nextBrief.addEventListener("click", () => {
-    briefIndex = (briefIndex + 1) % briefs.length;
     view = "proposal";
     update();
   });
